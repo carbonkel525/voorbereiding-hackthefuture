@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { unstable_noStore as noStore } from "next/cache";
+
 import { Button } from "./ui/button";
 import { createClient } from "@/lib/supabase/server";
 import { LogoutButton } from "./logout-button";
 
 export async function AuthButton() {
+  noStore();
   const supabase = await createClient();
 
   // You can also use getUser() which will be slower.

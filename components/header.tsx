@@ -19,10 +19,13 @@ export async function Header() {
           <Link className="transition hover:text-foreground" href="/">
             Home
           </Link>
-          <Link className="transition hover:text-foreground" href="/protected">
+          <Link className="transition hover:text-foreground" href="/dashboard">
             Dashboard
           </Link>
-          <Link className="transition hover:text-foreground" href="/auth/sign-up">
+          <Link
+            className="transition hover:text-foreground"
+            href="/auth/sign-up"
+          >
             Create account
           </Link>
         </nav>
@@ -43,4 +46,3 @@ export async function Header() {
     </header>
   );
 }
-
