@@ -1,18 +1,23 @@
 "use client";
 
-import { createClient } from "@/lib/supabase/client";
+import { logoutAction } from "@/app/auth/logout/actions";
 import { Button } from "@/components/ui/button";
-import { useRouter } from "next/navigation";
+import { useFormStatus } from "react-dom";
+
+function SubmitButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <Button type="submit" disabled={pending}>
+      {pending ? "Logging out..." : "Logout"}
+    </Button>
+  );
+}
 
 export function LogoutButton() {
-  const router = useRouter();
-
-  const logout = async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut();
-    router.refresh();
-    router.push("/auth/login");
-  };
-
-  return <Button onClick={logout}>Logout</Button>;
+  return (
+    <form action={logoutAction}>
+      <SubmitButton />
+    </form>
+  );
 }
